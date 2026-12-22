@@ -10,6 +10,19 @@
 
 الصفحة فيها كمان جدول بـ١٦ دولة (الطلب، مساحة الألواح، ضلع المربع)، عربي وإنجليزي بزرار واحد. مفيش API ولا مفتاح ولا شبكة.
 
+## الصور
+
+![sun-square live page, Arabic](assets/sun-square-live-ar.png)
+*الصفحة الحية: الرقم الأساسي ومربع مصر وسط مقارنة الدول.*
+
+![sun-square countries table, English](assets/sun-square-table-en.png)
+*الأداة شغالة بالإنجليزي: جدول ١٦ دولة — الطلب، مساحة الألواح، ضلع المربع.*
+
+![sun-square chart](assets/sun-square-chart.png)
+*رسم بياني من نفس أرقام `data.js`: ضلع المربع المكافئ لكل دولة بالكيلومتر (مصر ٢٥.١).*
+
+*Screenshots of the live page and the countries table, plus a chart drawn from the same `data.js` numbers.*
+
 ## من فين الأرقام
 
 | مدخل | القيمة | المصدر |
