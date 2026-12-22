@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مربع الشمس: كام صحرا محتاجة كهربا مصر؟</title>
+<meta name="description" content="مساحة الصحرا اللازمة لتوليد كل كهرباء مصر (وأي دولة تانية) من الشمس — مربع بالكيلومترات، محسوب من بيانات الإشعاع والطلب.">
+<style>
+  :root{--ink:#14120e;--ink2:#5c5648;--line:#e7e1d4;--bg:#fcfaf5;--card:#fff;--sun:#c9741a;--sun2:#8a4a06;--deep:#1f3a5f}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);line-height:1.65;font-family:"Segoe UI","Noto Naskh Arabic","Geeza Pro",Tahoma,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  html[data-lang="en"] body{font-family:"Segoe UI",system-ui,-apple-system,Helvetica,Arial,sans-serif}
+  .wrap{max-width:880px;margin:0 auto;padding:0 20px 60px}
+  header{display:flex;align-items:center;justify-content:space-between;padding:18px 0 6px;gap:12px}
+  .brand{font-weight:700;font-size:15px;color:var(--sun2)}
+  .brand .dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--sun);margin-inline-end:7px;vertical-align:middle}
+  button.lang{background:#fff;border:1px solid var(--line);color:var(--ink2);border-radius:999px;padding:6px 14px;font-size:13px;cursor:pointer;font-family:inherit}
+  button.lang:hover{border-color:var(--sun);color:var(--sun)}
+  .hero{padding:22px 0 4px}
+  .kicker{margin:0 0 6px;font-size:14px;color:var(--ink2)}
+  .big{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;line-height:1}
+  .big .num{font-size:84px;font-weight:800;color:var(--sun2);letter-spacing:-1px;font-variant-numeric:tabular-nums}
+  .big .unit{font-size:21px;color:var(--ink2);font-weight:600}
+  .lede{margin:14px 0 0;font-size:19px;max-width:680px}
+  .lede b{color:var(--sun2)}
+  .note{margin:8px 0 0;font-size:13.5px;color:var(--ink2)}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:24px 0 0}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+  .card .lab{font-size:12.5px;color:var(--ink2);margin:0}
+  .card .val{font-size:22px;font-weight:700;margin:4px 0 0;font-variant-numeric:tabular-nums}
+  .card .sub{font-size:12.5px;color:var(--ink2);margin:2px 0 0}
+  section.chart{margin:28px 0 0}
+  h2{font-size:16px;margin:0 0 4px;font-weight:700}
+  .sub2{font-size:13px;color:var(--ink2);margin:0 0 10px}
+  svg{width:100%;height:auto;display:block;background:#fff;border:1px solid var(--line);border-radius:14px;direction:ltr}
+  table{width:100%;border-collapse:collapse;margin:10px 0 0;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;font-size:14.5px}
+  th,td{padding:8px 12px;text-align:start;border-bottom:1px solid #f2eee5;font-variant-numeric:tabular-nums}
+  th{background:#f8f4ec;font-weight:600;font-size:13px;color:var(--ink2)}
+  tr:last-child td{border-bottom:none}
+  td.eg{font-weight:700;color:var(--sun2)}
+  .limits{margin:30px 0 0;border-top:1px solid var(--line);padding-top:16px;font-size:13.5px;color:var(--ink2)}
+  .limits h2{font-size:14px;color:var(--ink)}
+  .limits ul{margin:6px 0 0;padding-inline-start:20px}
+  .limits li{margin:5px 0}
+  .src{margin:16px 0 0;font-size:12.5px;color:var(--ink2)}
+  .src a{color:var(--sun2)}
+  html[data-lang="ar"] .en{display:none}
+  html[data-lang="en"] .ar{display:none}
+  html[data-lang="en"] .en{display:revert}
+  @media (max-width:640px){.big .num{font-size:58px}.cards{grid-template-columns:1fr}.lede{font-size:17px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="brand"><span class="dot"></span><span class="ar">مربع الشمس</span><span class="en">The sun square</span></span>
+    <button class="lang" id="langbtn" type="button">English</button>
+  </header>
+
+  <section class="hero">
+    <p class="kicker ar">مساحة الصحرا اللي تكفي كهربا مصر كلها من الشمس</p>
+    <p class="kicker en">The desert area that could power all of Egypt's electricity from the sun</p>
+    <div class="big"><span class="num" id="km2">&mdash;</span><span class="unit ar">كيلومتر مربع</span><span class="unit en">square kilometres</span></div>
+    <p class="lede ar">يعني <b>مربع <span id="side">—</span> كم × <span id="side2">—</span> كم</b> في الصحرا الغربية. ده كل اللي محتاجه عشان تولّد <b><span id="twh">—</span> تيرا وات ساعة</b> — كهربا مصر كلها في ٢٠٢٥ — من الشمس.</p>
+    <p class="lede en">A square <b><span id="side-en">—</span> km by <span id="side2-en">—</span> km</b> in the Western Desert. That is all it takes to generate <b><span id="twh-en">—</span> TWh</b> — all of Egypt's electricity in 2025 — from the sun.</p>
+    <p class="note ar">الحساب: إشعاع شمسي ٢٣٠٩ ك.و.س/م² في السنة، ألواح بكفاءة ٢١٪، ومعامل أداء ٠.٨٠.</p>
+    <p class="note en">Calculation: 2,309 kWh/m² of sunlight a year, 21% module efficiency, 0.80 performance ratio.</p>
+  </section>
+
+  <div class="cards">
+    <div class="card">
+      <p class="lab ar">الإشعاع في الصحرا الغربية</p><p class="lab en">Sunlight in the Western Desert</p>
+      <p class="val">2,309 kWh/m²</p>
+      <p class="sub ar">متوسط سنوي — NASA POWER عند ٢٧°ش ٢٧°ق</p><p class="sub en">annual average — NASA POWER at 27°N 27°E</p>
+    </div>
+    <div class="card">
+      <p class="lab ar">كهربا مصر ٢٠٢٥</p><p class="lab en">Egypt's electricity, 2025</p>
+      <p class="val">244 TWh</p>
+      <p class="sub ar">الطلب السنوي — Ember عبر Our World in Data</p><p class="sub en">annual demand — Ember via Our World in Data</p>
+    </div>
+    <div class="card">
+      <p class="lab ar">نسبة من مساحة مصر</p><p class="lab en">Share of Egypt's area</p>
+      <p class="val" id="share">&mdash;</p>
+      <p class="sub ar">مصر مليون كم² تقريباً</p><p class="sub en">Egypt is about one million km²</p>
+    </div>
+  </div>
+
+  <section class="chart">
+    <h2 class="ar">مربعات على نفس المقياس</h2>
+    <h2 class="en">Squares at the same scale</h2>
+    <p class="sub2 ar">كل مربع هو المساحة اللي تولّد كهربا الدولة كلها من الشمس بنفس الافتراضات.</p>
+    <p class="sub2 en">Each square is the land that would generate that country's whole electricity from the sun, on the same assumptions.</p>
+    <svg id="chart" viewBox="0 0 800 420" role="img" aria-label="Squares of desert needed to power each country from solar"></svg>
+  </section>
+
+  <section>
+    <h2 class="ar">الدول</h2><h2 class="en">Countries</h2>
+    <table>
+      <thead><tr>
+        <th class="ar">الدولة</th><th class="en">Country</th>
+        <th class="ar">الكهربا (ت.و.س)</th><th class="en">Electricity (TWh)</th>
+        <th class="ar">المساحة (كم²)</th><th class="en">Area (km²)</th>
+        <th class="ar">ضلع المربع (كم)</th><th class="en">Square side (km)</th>
+      </tr></thead>
+      <tbody id="tbody"></tbody>
+    </table>
+  </section>
+
+  <section class="limits">
+    <h2 class="ar">حدود</h2><h2 class="en">Limits</h2>
+    <ul class="ar">
+      <li>ده حساب طاقة سنوية مش قدرة: الشمس بتشتغل بالنهار، فلو عايز الكهربا بالليل محتاج تخزين أو مصادر تانية. المساحة دي بتغطي الطاقة، مش توقيتها.</li>
+      <li>الافتراضات: كفاءة ألواح ٢١٪، معامل أداء ٠.٨٠ (حرارة، أتربة، أسلاك، إنفرتر)، من غير تتبع للشمس. لوحة أقل كفاءة أو تتبع بيغيروا الرقم.</li>
+      <li>الإشعاع من نقطة واحدة في الصحرا الغربية؛ الجنوب أسطع شوية والشمال أقل.</li>
+      <li>مش داخلة في الحساب: خطوط النقل من الصحرا للساحل، والأتربة على الألواح، والأرض مش مستوية، وإن الصحرا فيها حاجات تانية.</li>
+      <li>الطلب ٢٠٢٥ من Ember عبر Our World in Data — تقدير، مش رقم رسمي.</li>
+    </ul>
+    <ul class="en">
+      <li>This is annual energy, not power: the sun only shines by day, so covering the night needs storage or other sources. The area covers the energy, not its timing.</li>
+      <li>Assumptions: 21% module efficiency, 0.80 performance ratio (heat, dust, wiring, inverter), no tracking. A different panel or tracking changes the number.</li>
+      <li>The solar resource is one point in the Western Desert; the far south is a little brighter and the north less.</li>
+      <li>Not counted: transmission from the desert to the coast, dust on the panels, uneven ground, and everything else the desert is used for.</li>
+      <li>2025 demand is Ember via Our World in Data — an estimate, not an official figure.</li>
+    </ul>
+    <p class="src ar">المصادر: <a href="https://power.larc.nasa.gov/">NASA POWER</a> (إشعاع شمسي، متوسط ٢٠٠١–٢٠٢٠) · <a href="https://ourworldindata.org/grapher/electricity-demand">Our World in Data / Ember</a> (الطلب ٢٠٢٥).</p>
+    <p class="src en">Sources: <a href="https://power.larc.nasa.gov/">NASA POWER</a> (solar resource, 2001–2020 average) · <a href="https://ourworldindata.org/grapher/electricity-demand">Our World in Data / Ember</a> (2025 demand).</p>
+  </section>
+</div>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
