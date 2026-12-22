@@ -1,14 +1,14 @@
 # مربع الشمس: كام صحرا محتاجة كهربا مصر؟
 
-> **سؤال الصفحة:** لو مصر ولّدت كل كهربتها من الشمس، محتاجة مساحة قد إيه من الصحرا — والمربع ده قد إيه مقارنة بدول تانية؟
+> **سؤال الصفحة:** لو مصر ولّدت كل كهربتها من الشمس، مساحة الألواح المكافئة لكهربا سنة كاملة قد إيه — والمربع ده قد إيه مقارنة بدول تانية؟
 
 **اللايف:** https://shenoudaemad.github.io/sun-square/
 
-الصفحة بتفتح على رقم واحد: **٦٣٠ كيلومتر مربع** — يعني مربع **٢٥ كم × ٢٥ كم** في الصحرا الغربية. ده كل الأرض اللي محتاجها الشمس عشان تولّد **٢٤٤ تيرا وات ساعة**، كهربا مصر كلها في ٢٠٢٥. ونسبة من مساحة مصر: **٠.٠٦٣٪**.
+الصفحة بتفتح على رقم واحد: **٦٣٠ كيلومتر مربع** — يعني مربع **٢٥ كم × ٢٥ كم**. ده **سطح الألواح** المكافئ لكهربا **٢٤٤ تيرا وات ساعة** (كهربا مصر كلها في ٢٠٢٥)، مش أرض مشروع: الألواح متلاصقة من غير مسافات صفوف ولا طرق ولا تخطيط موقع، فالأرض الفعلية لأي محطة أكبر بكتير. ونسبته من مساحة مصر: **٠.٠٦٣٪**.
 
-وتحته المقارنة اللي بتوضّح المقاس: على نفس الافتراضات، كهربا ألمانيا كلها = مربع ٣٧ كم، اليابان ٥٢ كم، أمريكا ١٠٨ كم، الصين ١٦٥ كم. الرسم بيرص المربعات على نفس المقياس جنب بعض.
+وتحته المقارنة اللي بتوضّح المقاس: على نفس الافتراضات، كهربا ألمانيا كلها = سطح ألواح بضلع ٣٧ كم، اليابان ٥٢، أمريكا ١٠٨، الصين ١٦٥. الرسم بيرص المربعات على نفس المقياس جنب بعض.
 
-الصفحة فيها كمان جدول بـ١٦ دولة (الطلب، المساحة، ضلع المربع)، عربي وإنجليزي بزرار واحد. مفيش API ولا مفتاح ولا شبكة.
+الصفحة فيها كمان جدول بـ١٦ دولة (الطلب، مساحة الألواح، ضلع المربع)، عربي وإنجليزي بزرار واحد. مفيش API ولا مفتاح ولا شبكة.
 
 ## من فين الأرقام
 
@@ -29,6 +29,7 @@
 ## حدود لازم تتعرف
 
 - **ده طاقة سنوية مش قدرة.** الشمس بتشتغل بالنهار بس؛ تغطية الليل محتاجة تخزين أو مصادر تانية. المساحة بتغطي كمية الطاقة، مش توقيتها.
+- **دي مساحة ألواح مش أرض.** مفيش تباعد صفوف ولا طرق ولا تخطيط موقع ولا محطات ولا خطوط؛ الأرض الفعلية لمحطة حقيقية أكبر من الرقم ده بكتير.
 - **الافتراضات بتغيّر الرقم:** لوحة بكفاءة أقل أو أعلى، أو تتبع للشمس، بتحرك الناتج بنسبة كبيرة.
 - **الإشعاع من نقطة واحدة** في الصحرا الغربية؛ الجنوب أسطع والمناطق الساحلية أقل.
 - **مش محسوب:** خطوط النقل من الصحرا للساحل، الأتربة، الأرض غير المستوية، وأي استخدام تاني للأرض.
@@ -54,15 +55,15 @@ python3 verify.py
 
 # The sun square: how much desert does Egypt's electricity need? (English)
 
-> **The question:** if Egypt generated all its electricity from the sun, how much desert would that take — and how big is that square next to other countries?
+> **The question:** if Egypt generated all its electricity from the sun, how big is the equivalent panel area for a year — and how does that square compare with other countries?
 
 **Live:** https://shenoudaemad.github.io/sun-square/
 
-The page opens on one number: **630 square kilometres** — a square **25 km by 25 km** in the Western Desert. That is all the land needed to generate **244 TWh**, Egypt's whole electricity demand in 2025. As a share of Egypt's area: **0.063%**.
+The page opens on one number: **630 square kilometres** — a square **25 km by 25 km**. That is the **panel surface** equivalent to **244 TWh**, Egypt's whole electricity demand in 2025 — not a project footprint: panels packed edge to edge, with no row spacing, roads or site layout, so a real plant's land is far larger. As a share of Egypt's area: **0.063%**.
 
-Under it, the comparison that gives the scale: on the same assumptions, Germany's whole electricity is a 37 km square, Japan 52 km, the United States 108 km, China 165 km — drawn side by side at the same scale.
+Under it, the comparison that gives the scale: on the same assumptions, Germany's whole electricity is a 37 km panel square, Japan 52 km, the United States 108 km, China 165 km — drawn side by side at the same scale.
 
-There is also a table of 16 countries (demand, area, square side), Arabic and English with one button. No API, no key, no network.
+There is also a table of 16 countries (demand, panel area, square side), Arabic and English with one button. No API, no key, no network.
 
 ## Where the numbers come from
 
@@ -83,6 +84,7 @@ area = demand ÷ yield per m²
 ## Limits
 
 - **Annual energy, not power.** The sun shines by day; covering the night needs storage or other sources. The area covers the energy, not its timing.
+- **Panel surface, not land.** No row spacing, roads, site layout, substations or lines; a real plant needs far more ground than this number.
 - **The assumptions move the number** a lot: a different panel efficiency or tracking changes the result.
 - **One point of solar resource** in the Western Desert; the south is brighter, the coast less.
 - **Not counted:** transmission from the desert to the coast, dust, uneven ground, other uses of the land.

@@ -58,11 +58,11 @@
   </header>
 
   <section class="hero">
-    <p class="kicker ar">مساحة الصحرا اللي تكفي كهربا مصر كلها من الشمس</p>
-    <p class="kicker en">The desert area that could power all of Egypt's electricity from the sun</p>
-    <div class="big"><span class="num" id="km2">&mdash;</span><span class="unit ar">كيلومتر مربع</span><span class="unit en">square kilometres</span></div>
-    <p class="lede ar">يعني <b>مربع <span id="side">—</span> كم × <span id="side2">—</span> كم</b> في الصحرا الغربية. ده كل اللي محتاجه عشان تولّد <b><span id="twh">—</span> تيرا وات ساعة</b> — كهربا مصر كلها في ٢٠٢٥ — من الشمس.</p>
-    <p class="lede en">A square <b><span id="side-en">—</span> km by <span id="side2-en">—</span> km</b> in the Western Desert. That is all it takes to generate <b><span id="twh-en">—</span> TWh</b> — all of Egypt's electricity in 2025 — from the sun.</p>
+    <p class="kicker ar">مساحة ألواح مكافئة لكهربا مصر سنة كاملة</p>
+    <p class="kicker en">Equivalent panel area for a year of Egypt's electricity</p>
+    <div class="big"><span class="num" id="km2">&mdash;</span><span class="unit ar">كيلومتر مربع من الألواح</span><span class="unit en">square kilometres of panels</span></div>
+    <p class="lede ar">يعني <b>مربع <span id="side">—</span> كم × <span id="side2">—</span> كم</b> — مقارنة بصرية، مش بصمة أرض مشروع. ده سطح الألواح نفسه اللي يولّد <b><span id="twh">—</span> تيرا وات ساعة</b> — كهربا مصر كلها في ٢٠٢٥ — من الشمس.</p>
+    <p class="lede en">A square <b><span id="side-en">—</span> km by <span id="side2-en">—</span> km</b> — a visual comparison, not a project footprint. That is the panel surface itself producing <b><span id="twh-en">—</span> TWh</b> — all of Egypt's electricity in 2025 — from the sun.</p>
     <p class="note ar">الحساب: إشعاع شمسي ٢٣٠٩ ك.و.س/م² في السنة، ألواح بكفاءة ٢١٪، ومعامل أداء ٠.٨٠.</p>
     <p class="note en">Calculation: 2,309 kWh/m² of sunlight a year, 21% module efficiency, 0.80 performance ratio.</p>
   </section>
@@ -81,15 +81,15 @@
     <div class="card">
       <p class="lab ar">نسبة من مساحة مصر</p><p class="lab en">Share of Egypt's area</p>
       <p class="val" id="share">&mdash;</p>
-      <p class="sub ar">مصر مليون كم² تقريباً</p><p class="sub en">Egypt is about one million km²</p>
+      <p class="sub ar">من مساحة مصر (مليون كم² تقريباً) — لو الألواح اتفرشت لوحدها</p><p class="sub en">of Egypt's area (about one million km²) — panels alone, no spacing</p>
     </div>
   </div>
 
   <section class="chart">
-    <h2 class="ar">مربعات على نفس المقياس</h2>
-    <h2 class="en">Squares at the same scale</h2>
-    <p class="sub2 ar">كل مربع هو المساحة اللي تولّد كهربا الدولة كلها من الشمس بنفس الافتراضات.</p>
-    <p class="sub2 en">Each square is the land that would generate that country's whole electricity from the sun, on the same assumptions.</p>
+    <h2 class="ar">ألواح مكافئة على نفس المقياس</h2>
+    <h2 class="en">Equivalent panel areas at the same scale</h2>
+    <p class="sub2 ar">كل مربع هو مساحة الألواح اللي تولّد كهربا الدولة كلها من الشمس بنفس الافتراضات — أسطح ألواح، مش أرض مشروع.</p>
+    <p class="sub2 en">Each square is the panel surface that would generate that country's whole electricity from the sun, on the same assumptions — panels, not project land.</p>
     <svg id="chart" viewBox="0 0 800 420" role="img" aria-label="Squares of desert needed to power each country from solar"></svg>
   </section>
 
@@ -99,7 +99,7 @@
       <thead><tr>
         <th class="ar">الدولة</th><th class="en">Country</th>
         <th class="ar">الكهربا (ت.و.س)</th><th class="en">Electricity (TWh)</th>
-        <th class="ar">المساحة (كم²)</th><th class="en">Area (km²)</th>
+        <th class="ar">مساحة الألواح (كم²)</th><th class="en">Panel area (km²)</th>
         <th class="ar">ضلع المربع (كم)</th><th class="en">Square side (km)</th>
       </tr></thead>
       <tbody id="tbody"></tbody>
@@ -110,6 +110,7 @@
     <h2 class="ar">حدود</h2><h2 class="en">Limits</h2>
     <ul class="ar">
       <li>ده حساب طاقة سنوية مش قدرة: الشمس بتشتغل بالنهار، فلو عايز الكهربا بالليل محتاج تخزين أو مصادر تانية. المساحة دي بتغطي الطاقة، مش توقيتها.</li>
+      <li><b>مش محسوب تباعد الصفوف ولا الطرق ولا تخطيط الموقع</b> — المساحة دي أسطح ألواح متلاصقة. الأرض الفعلية لأي محطة أكبر من كده بكتير.</li>
       <li>الافتراضات: كفاءة ألواح ٢١٪، معامل أداء ٠.٨٠ (حرارة، أتربة، أسلاك، إنفرتر)، من غير تتبع للشمس. لوحة أقل كفاءة أو تتبع بيغيروا الرقم.</li>
       <li>الإشعاع من نقطة واحدة في الصحرا الغربية؛ الجنوب أسطع شوية والشمال أقل.</li>
       <li>مش داخلة في الحساب: خطوط النقل من الصحرا للساحل، والأتربة على الألواح، والأرض مش مستوية، وإن الصحرا فيها حاجات تانية.</li>
@@ -117,6 +118,7 @@
     </ul>
     <ul class="en">
       <li>This is annual energy, not power: the sun only shines by day, so covering the night needs storage or other sources. The area covers the energy, not its timing.</li>
+      <li><b>Row spacing, roads and site layout are not counted</b> — this is panel surface packed edge to edge. A real plant's land is far larger.</li>
       <li>Assumptions: 21% module efficiency, 0.80 performance ratio (heat, dust, wiring, inverter), no tracking. A different panel or tracking changes the number.</li>
       <li>The solar resource is one point in the Western Desert; the far south is a little brighter and the north less.</li>
       <li>Not counted: transmission from the desert to the coast, dust on the panels, uneven ground, and everything else the desert is used for.</li>

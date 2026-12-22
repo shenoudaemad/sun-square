@@ -65,6 +65,14 @@ check("page cites NASA POWER and OWID", "power.larc.nasa.gov" in html and "ourwo
 check("page states the assumptions", "٢١٪" in html and "0.80" in html)
 check("page says this is annual energy, not power",
       "طاقة سنوية مش قدرة" in html and "annual energy, not power" in html)
+check("page calls it equivalent panel area, not land",
+      "مساحة ألواح مكافئة" in html and "Equivalent panel area" in html)
+check("page says the square is not a project footprint",
+      "مش بصمة أرض مشروع" in html and "not a project footprint" in html)
+check("page lists row spacing and layout as not counted",
+      "تباعد الصفوف" in html and "Row spacing, roads and site layout are not counted" in html)
+check("README carries the same panel-area framing",
+      "سطح الألواح" in readme and "panel surface" in readme)
 
 # ---- README ----
 check("README has both languages", "# مربع الشمس" in readme and "# The sun square" in readme)
